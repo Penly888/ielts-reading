@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>雅思阅读练习 · Penly</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css?v=8">
+</head>
+<body>
+  <!-- 首页：按题型 / 按篇目 -->
+  <section id="home" class="screen active">
+    <header class="hero">
+      <h1>雅思阅读 · 定位 + 翻译练习</h1>
+      <p class="subtitle">先点定位，再翻成中文，最后答题。提交后看正解。</p>
+    </header>
+    <div class="toggle-bar">
+      <button class="toggle active" data-mode="type">按题型</button>
+      <button class="toggle" data-mode="single">按单一题型</button>
+      <button class="toggle" data-mode="passage">按篇目</button>
+    </div>
+    <div id="passage-list"></div>
+  </section>
+
+  <!-- 答题屏 -->
+  <section id="quiz" class="screen">
+    <header class="quiz-header">
+      <button id="back-btn" class="ghost">← 退出</button>
+      <div class="quiz-title">
+        <h2 id="q-passage"></h2>
+        <span id="q-progress" class="progress"></span>
+      </div>
+    </header>
+
+    <article class="passage-card">
+      <h3 id="passage-title"></h3>
+      <div id="passage-body" class="passage-body"></div>
+      <p class="hint" id="pos-hint">请在原文中点击 <b>A / B / C / D</b> 你认为最贴近题干的位置</p>
+    </article>
+
+      <div class="qa-card">
+        <p class="question-text" id="q-text"></p>
+        <span class="q-type-tag" id="q-type"></span>
+
+      <div id="answer-area"></div>
+
+      <label class="translation-label" id="translation-label" for="translation">请把刚选中的句子翻译成中文：</label>
+      <textarea id="translation" rows="3" placeholder="在这里写中文翻译…"></textarea>
+
+      <div class="action-row">
+        <button id="submit-btn" class="primary">提交</button>
+      </div>
+    </div>
+
+    <!-- 反馈卡 -->
+    <div id="feedback" class="feedback hidden"></div>
+
+    <div class="footer-nav">
+      <button id="next-btn" class="primary hidden">下一题 →</button>
+    </div>
+  </section>
+
+  <script src="data.js?v=8"></script>
+  <script src="app.js?v=8"></script>
+</body>
+</html>
